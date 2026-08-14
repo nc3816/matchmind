@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="theme-color" content="#17161b"/>
+  <meta property="og:title" content="你的羽毛球比赛人格"/>
+  <meta property="og:description" content="12个真实比赛情境，测出你是猎手、棋手、操盘手、绞杀者、反击者还是轰炸机。"/>
+  <title>MatchMind｜羽毛球比赛人格</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<main class="app">
+  <section id="home" class="screen active">
+    <div class="brand">MATCHMIND · BADMINTON</div>
+    <h1>你在羽毛球赛场上，<br><span>是哪一种？</span></h1>
+    <p class="lead">猎手 / 棋手 / 操盘手 / 绞杀者 / 反击者 / 轰炸机</p>
+
+    <div class="grid6">
+      <div class="type-card"><b>🎯 猎手</b><small>终结 × 预判</small></div>
+      <div class="type-card"><b>♟️ 棋手</b><small>压迫 × 预判</small></div>
+      <div class="type-card"><b>🎛️ 操盘手</b><small>耐受 × 预判</small></div>
+      <div class="type-card"><b>💥 轰炸机</b><small>终结 × 压迫</small></div>
+      <div class="type-card"><b>🐍 绞杀者</b><small>压迫 × 耐受</small></div>
+      <div class="type-card"><b>⚔️ 反击者</b><small>终结 × 耐受</small></div>
+    </div>
+
+    <div class="quote">
+      <p>你会什么，是技术。</p>
+      <p><strong>你什么时候用，是决策。</strong></p>
+    </div>
+    <p class="muted">12 个真实比赛情境 · 约 2 分钟<br>不是水平测试，也不是现实人格测试。</p>
+    <button class="primary" id="startBtn">开始测试</button>
+  </section>
+
+  <section id="intro" class="screen">
+    <div class="brand">答题说明</div>
+    <h2>选比赛里真实的你。</h2>
+    <p class="lead">不要选“教练希望我怎么打”，选你在比赛里<strong>最自然会做的处理</strong>。</p>
+    <div class="notice">每道题都可能存在多个合理答案。这里没有标准答案。</div>
+    <button class="primary" id="goBtn">知道了，开打 🏸</button>
+  </section>
+
+  <section id="quiz" class="screen">
+    <div class="quiz-top">
+      <span id="progressText">01 / 12</span>
+      <button class="ghost" id="backBtn">上一题</button>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div id="questionBox"></div>
+  </section>
+
+  <section id="result" class="screen">
+    <div class="brand">YOUR MATCHMIND</div>
+    <div id="resultHeader"></div>
+    <canvas id="radar" width="620" height="620"></canvas>
+    <div id="scoreBars"></div>
+    <div id="freeReport"></div>
+
+    <div class="actions">
+      <button class="primary" id="shareBtn">生成我的比赛人格卡</button>
+      <button class="secondary" id="restartBtn">重新测试</button>
+    </div>
+
+    <div class="paywall">
+      <div class="lock">🔒 完整比赛报告</div>
+      <h3>你知道自己怎么打了。<br>但你知道自己应该怎么练吗？</h3>
+      <p>根据你的 4 项决策分数 + 12 道具体选择，解锁：</p>
+      <ul>
+        <li>打法深度分析</li>
+        <li>3 个典型丢分场景</li>
+        <li>3 条专项训练建议</li>
+        <li>你的升级方向</li>
+      </ul>
+      <div class="price">¥0.99</div>
+      <button class="primary" id="unlockBtn">解锁我的完整比赛报告</button>
+      <p class="tiny">V1 演示：按钮暂直接解锁。接微信支付时只需把 unlockReport() 放到支付成功回调里。</p>
+    </div>
+
+    <section id="premium" class="premium hidden"></section>
+  </section>
+
+  <section id="share" class="screen">
+    <div class="brand">分享人格卡</div>
+    <canvas id="shareCanvas" width="900" height="1200"></canvas>
+    <button class="primary" id="saveCardBtn">保存人格卡 PNG</button>
+    <button class="secondary" id="returnBtn">返回结果</button>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
